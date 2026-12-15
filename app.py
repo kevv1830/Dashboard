@@ -415,7 +415,7 @@ with b1:
             </tr>
             """
             
-        st.markdown(f"""
+        st.html(f"""
         <div style="overflow-x:auto;">
         <table class="excel-table">
             <thead>
