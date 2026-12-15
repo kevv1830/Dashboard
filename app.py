@@ -4,7 +4,6 @@ import plotly.graph_objects as go
 
 st.set_page_config(
     page_title="Toros de Tijuana - KPIs Concretos 2026",
-    page_icon="⚾",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -174,7 +173,7 @@ INGRESO_PROM_GLOBAL = dias_activos["Ingreso_Dia"].mean()
 
 # 3. BARRA LATERAL
 with st.sidebar:
-    st.markdown("### ⚾ Toros de Tijuana")
+    st.markdown("### Toros de Tijuana")
     st.caption("KPIs Concretos • Juego #54")
     st.markdown("---")
 
@@ -240,7 +239,7 @@ with c4:
     st.html(f'<div class="kpi-card"><div class="kpi-info"><h6>Área que más ingresa</h6><h3>{df_max["Concepto"]}</h3><p><span class="kpi-positive">${df_max["Ingreso_2026"]:,}k (+{df_max["Pct_Ingreso"]}%)</span></p></div><div class="kpi-icon">🏆</div></div>')
 
 # 6. BLOQUE IZQUIERDO + COMPARATIVA CENTRAL (BOCETO)
-st.markdown('<div class="section-title">📌 Indicadores Concretos del Juego Actual (#54)</div>', unsafe_allow_html=True)
+st.markdown('<div class="section-title"> Indicadores Concretos del Juego Actual (#54)</div>', unsafe_allow_html=True)
 left_col, right_col = st.columns([1.05, 2.25])
 
 with left_col:
