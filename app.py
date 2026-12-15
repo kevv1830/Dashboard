@@ -112,7 +112,6 @@ st.html("""
 # ==========================================
 # DATOS CON CACHÉ (KPIS Toros 15.09.26.xlsx)
 # ==========================================
-@st.cache_data
 def cargar_datos():
     # Hoja: Para present (Tabla 1 Detallada)
     tabla1 = [
