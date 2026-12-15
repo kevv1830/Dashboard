@@ -455,7 +455,7 @@ with b1:
             </tbody>
         </table>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
 with b2:
     with st.container(border=True):
