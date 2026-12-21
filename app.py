@@ -4,7 +4,7 @@ import plotly.graph_objects as go
 
 st.set_page_config(
     page_title="Toros de Tijuana - KPIs Concretos 2026",
-    page_icon="⚾",
+    page_icon="↑",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -16,7 +16,6 @@ st.markdown("""
         background-color: #0b0b0b;
         color: #f5f3eb;
     }
-    /* Header transparente para no perder el botón de la barra lateral */
     header[data-testid="stHeader"] {
         background: transparent !important;
         height: 2.2rem;
@@ -38,7 +37,6 @@ st.markdown("""
         box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65) !important;
         padding: 16px !important;
     }
-    /* Tarjetas KPI Negro/Dorado */
     .kpi-card {
         background: linear-gradient(145deg, #181818, #111111);
         border-radius: 16px;
@@ -75,17 +73,21 @@ st.markdown("""
     }
     .kpi-positive { color: #f4d068; font-weight: 700; }
     .kpi-negative { color: #f5365c; font-weight: 700; }
+    
+    /* Icono con flecha simple en dorado */
     .kpi-icon {
         background-color: #0b0b0b;
         color: #f4d068;
         border: 1px solid #d4af37;
-        width: 42px;
-        height: 42px;
+        width: 44px;
+        height: 44px;
         border-radius: 12px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 18px;
+        font-size: 22px;
+        font-weight: 700;
+        font-family: 'Segoe UI', Arial, sans-serif;
         flex-shrink: 0;
         box-shadow: 0 0 12px rgba(212, 175, 55, 0.22);
     }
@@ -145,7 +147,7 @@ st.markdown("""
         border-top: 2px solid #d4af37;
         border-bottom: 2px solid #d4af37;
     }
-    .up-arrow { color: #f4d068; font-weight: bold; }
+    .up-arrow { color: #f4d068; font-weight: bold; font-size: 14px; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -206,31 +208,31 @@ dias_activos = df_ticket[df_ticket["Ticket_Promedio"] > 0]
 TICKET_PROM_GLOBAL = dias_activos["Ticket_Promedio"].mean()
 INGRESO_PROM_GLOBAL = dias_activos["Ingreso_Dia"].mean()
 
-# 3. BARRA LATERAL
+# 3. BARRA LATERAL (sin emojis)
 with st.sidebar:
-    st.markdown("### ⚾ Toros de Tijuana")
+    st.markdown("### → TOROS DE TIJUANA")
     st.caption("KPIs Concretos • Juego #54")
     st.markdown("---")
 
     dia_sel = st.selectbox(
-        "📅 Día para Ticket / Ingreso del Día",
+        "Día para Ticket / Ingreso del Día",
         ["Promedio (Mar-Dom)", "Sábado", "Viernes", "Domingo", "Jueves", "Martes", "Miércoles"]
     )
 
     vista_tabla = st.radio(
-        "📋 Estructura de Datos",
+        "Estructura de Datos",
         ["Desglose Detallado (Tabla 1)", "Agrupado (Tabla 2)"],
         index=0
     )
 
     metrica_grafico = st.selectbox(
-        "📊 Métrica Principal para Barras",
+        "Métrica Principal para Barras",
         ["Ingreso Total", "Contribución Marginal"]
     )
 
     df_base = df_t1 if "Tabla 1" in vista_tabla else df_t2
     conceptos_sel = st.multiselect(
-        "🔎 Filtrar Conceptos",
+        "Filtrar Conceptos",
         options=df_base["Concepto"].tolist(),
         default=[c for c in df_base["Concepto"].tolist() if "Socios" not in c]
     )
@@ -253,7 +255,7 @@ df_min = df_base[df_base["Ingreso_2025"] > 0].sort_values("Ingreso_2026", ascend
 
 # 4. ENCABEZADO
 st.html("""
-<div class="breadcrumb">Páginas / Toros de Tijuana / Análisis a Juego Actual (#54)</div>
+<div class="breadcrumb">Páginas → Toros de Tijuana → Análisis a Juego Actual (#54)</div>
 <div class="page-title">Dashboard Concreto de Ingresos y Operación 2026</div>
 <div class="page-subtitle">Ganancias, costos, áreas que más y menos ingresan, ticket promedio, asistencia y comparativa por juego.</div>
 """)
@@ -262,28 +264,28 @@ st.html("""
 c1, c2, c3, c4 = st.columns(4)
 
 with c1:
-    st.html(f'<div class="kpi-card"><div class="kpi-info"><h6>Ganancias ↑ (Cont. Marginal)</h6><h3>${TOTAL_CM_2026:,}k</h3><p><span class="kpi-positive">▲ +{PCT_CM}%</span> (+${DIF_CM:,}k vs 2025)</p></div><div class="kpi-icon">📈</div></div>')
+    st.html(f'<div class="kpi-card"><div class="kpi-info"><h6>Ganancias ↑ (Cont. Marginal)</h6><h3>${TOTAL_CM_2026:,}k</h3><p><span class="kpi-positive">↑ +{PCT_CM}%</span> (+${DIF_CM:,}k vs 2025)</p></div><div class="kpi-icon">↑</div></div>')
 
 with c2:
-    st.html(f'<div class="kpi-card"><div class="kpi-info"><h6>Pérdidas / Costo ↓</h6><h3>${COSTO_MERMA:,}k</h3><p><span class="kpi-positive">↓ Margen costo 24.4%</span> (vs 30.1% en 2025)</p></div><div class="kpi-icon">📉</div></div>')
+    st.html(f'<div class="kpi-card"><div class="kpi-info"><h6>Pérdidas / Costo ↓</h6><h3>${COSTO_MERMA:,}k</h3><p><span class="kpi-positive">↓ Margen costo 24.4%</span> (vs 30.1% en 2025)</p></div><div class="kpi-icon">↓</div></div>')
 
 with c3:
-    st.html('<div class="kpi-card"><div class="kpi-info"><h6>Mantener / Estabilidad</h6><h3>8 de 9 áreas</h3><p><span class="kpi-positive">▲ 100% positivas</span> • 0 caídas</p></div><div class="kpi-icon">⚖️</div></div>')
+    st.html('<div class="kpi-card"><div class="kpi-info"><h6>Mantener / Estabilidad</h6><h3>8 de 9 áreas</h3><p><span class="kpi-positive">↑ 100% positivas</span> • 0 caídas</p></div><div class="kpi-icon">=</div></div>')
 
 with c4:
-    st.html(f'<div class="kpi-card"><div class="kpi-info"><h6>Área que más ingresa</h6><h3>{df_max["Concepto"]}</h3><p><span class="kpi-positive">${df_max["Ingreso_2026"]:,}k (+{df_max["Pct_Ingreso"]}%)</span></p></div><div class="kpi-icon">🏆</div></div>')
+    st.html(f'<div class="kpi-card"><div class="kpi-info"><h6>Área que más ingresa</h6><h3>{df_max["Concepto"]}</h3><p><span class="kpi-positive">${df_max["Ingreso_2026"]:,}k (+{df_max["Pct_Ingreso"]}%)</span></p></div><div class="kpi-icon">↗</div></div>')
 
 # 6. BLOQUE IZQUIERDO + COMPARATIVA CENTRAL
-st.markdown('<div class="section-title">📌 Indicadores Concretos del Juego Actual (#54)</div>', unsafe_allow_html=True)
+st.markdown('<div class="section-title">→ Indicadores Concretos del Juego Actual (#54)</div>', unsafe_allow_html=True)
 left_col, right_col = st.columns([1.05, 2.25])
 
 with left_col:
     with st.container(border=True):
-        st.html(f'<div class="kpi-card"><div class="kpi-info"><h6>Área que menos ingresa</h6><h3>{df_min["Concepto"]}</h3><p>${df_min["Ingreso_2026"]:,}k (+{df_min["Pct_Ingreso"]}%) • Socios: $0</p></div><div class="kpi-icon">🔻</div></div>')
-        st.html(f'<div class="kpi-card"><div class="kpi-info"><h6>Ingreso Mensual / Promedio</h6><h3>${INGRESO_PROM_GLOBAL:,.0f}</h3><p>Promedio por día activo</p></div><div class="kpi-icon">🗓️</div></div>')
-        st.html(f'<div class="kpi-card"><div class="kpi-info"><h6>Ingreso del Día ({etiqueta_dia})</h6><h3>${ingreso_actual:,.0f}</h3><p>Asistencia: {asistencia_dia_actual:,.0f} pers.</p></div><div class="kpi-icon">💵</div></div>')
-        st.html(f'<div class="kpi-card"><div class="kpi-info"><h6>Ticket Promedio</h6><h3>${ticket_actual:,.2f} MXN</h3><p><span class="kpi-positive">Pico Sáb: $329.53</span></p></div><div class="kpi-icon">🧾</div></div>')
-        st.html(f'<div class="kpi-card"><div class="kpi-info"><h6>Asistencia ({asis["No_Juego"]} Juegos)</h6><h3>{asis["Promedio_2026"]:,} prom.</h3><p><span class="kpi-positive">▲ +{asis["Pct_Var"]}%</span> • Total {asis["Total_2026"]:,}</p></div><div class="kpi-icon">👥</div></div>')
+        st.html(f'<div class="kpi-card"><div class="kpi-info"><h6>Área que menos ingresa</h6><h3>{df_min["Concepto"]}</h3><p>${df_min["Ingreso_2026"]:,}k (+{df_min["Pct_Ingreso"]}%) • Socios: $0</p></div><div class="kpi-icon">↘</div></div>')
+        st.html(f'<div class="kpi-card"><div class="kpi-info"><h6>Ingreso Mensual / Promedio</h6><h3>${INGRESO_PROM_GLOBAL:,.0f}</h3><p>Promedio por día activo</p></div><div class="kpi-icon">→</div></div>')
+        st.html(f'<div class="kpi-card"><div class="kpi-info"><h6>Ingreso del Día ({etiqueta_dia})</h6><h3>${ingreso_actual:,.0f}</h3><p>Asistencia: {asistencia_dia_actual:,.0f} pers.</p></div><div class="kpi-icon">→</div></div>')
+        st.html(f'<div class="kpi-card"><div class="kpi-info"><h6>Ticket Promedio</h6><h3>${ticket_actual:,.2f} MXN</h3><p><span class="kpi-positive">Pico Sáb: $329.53</span></p></div><div class="kpi-icon">$</div></div>')
+        st.html(f'<div class="kpi-card"><div class="kpi-info"><h6>Asistencia ({asis["No_Juego"]} Juegos)</h6><h3>{asis["Promedio_2026"]:,} prom.</h3><p><span class="kpi-positive">↑ +{asis["Pct_Var"]}%</span> • Total {asis["Total_2026"]:,}</p></div><div class="kpi-icon">■</div></div>')
 
 with right_col:
     with st.container(border=True):
@@ -327,7 +329,7 @@ with right_col:
                 marker_line_color='#fff3c4', marker_line_width=0.5,
                 text=df_d["Ingreso_Dia"].apply(lambda x: f"${x/1e6:.2f}M"),
                 textposition='auto',
-                textfont=dict(color='#0b0b0b', weight='bold'),
+                textfont=dict(color='#0b0b0b'),
                 hovertemplate='<b>%{x}</b><br>Ingreso: $%{y:,}<extra></extra>'
             ))
             fig_dia.update_layout(
@@ -349,7 +351,7 @@ with right_col:
                 marker_line_color='#f4d068', marker_line_width=0.5,
                 text=df_d["Asistencia_Dia"].apply(lambda x: f"{x:,}"),
                 textposition='auto',
-                textfont=dict(color='#0b0b0b', weight='bold'),
+                textfont=dict(color='#0b0b0b'),
                 hovertemplate='<b>%{x}</b><br>Asistencia: %{y:,}<extra></extra>'
             ))
             fig_as.update_layout(
@@ -361,23 +363,23 @@ with right_col:
             )
             st.plotly_chart(fig_as, use_container_width=True)
 
-# 7. SECCIÓN INFERIOR: TABLAS
+# 7. SECCIÓN INFERIOR: TABLAS (flechas simples ↑)
 b1, b2 = st.columns([1.7, 1.3])
 
 with b1:
     with st.container(border=True):
         st.markdown(f"**Tabla de Datos: {vista_tabla}**")
-        st.caption("Cifras en miles de pesos • Hoja `Para present`")
+        st.caption("Cifras en miles de pesos • Hoja Para present")
         filas = ""
         for _, row in df.iterrows():
-            filas += f"<tr><td><b>{row['Concepto']}</b></td><td style='text-align:right;'>{row['Ingreso_2026']:,}</td><td style='text-align:right;'>{row['Ingreso_2025']:,}</td><td style='text-align:right;'>{row['Var_Ingreso']:,}</td><td style='text-align:center;font-weight:600;color:#f4d068;'>{row['Pct_Ingreso']}%</td><td style='text-align:center;' class='up-arrow'>⬆️</td><td style='text-align:right;font-weight:600;'>{row['CM_2026']:,}</td><td style='text-align:right;'>{row['CM_2025']:,}</td><td style='text-align:right;'>{row['Var_CM']:,}</td><td style='text-align:center;font-weight:600;color:#f4d068;'>{row['Pct_CM']}%</td><td style='text-align:center;' class='up-arrow'>⬆️</td></tr>"
-        html_tabla = f"<div style='overflow-x:auto;'><table class='excel-table'><thead><tr><th rowspan='2'>CONCEPTO</th><th colspan='5'>INGRESO</th><th colspan='5'>CONT. MARGINAL</th></tr><tr><th>2026</th><th>2025</th><th>Var 25 VS 26</th><th>% Var</th><th>Var</th><th>2026</th><th>2025</th><th>Var 25 VS 26</th><th>% Var</th><th>Var</th></tr></thead><tbody>{filas}<tr class='total-row'><td>TOTAL GENERAL</td><td style='text-align:right;'>{TOTAL_ING_2026:,}</td><td style='text-align:right;'>{TOTAL_ING_2025:,}</td><td style='text-align:right;'>{DIF_ING:,}</td><td style='text-align:center;'>{PCT_ING}%</td><td style='text-align:center;' class='up-arrow'>⬆️</td><td style='text-align:right;'>{TOTAL_CM_2026:,}</td><td style='text-align:right;'>{TOTAL_CM_2025:,}</td><td style='text-align:right;'>{DIF_CM:,}</td><td style='text-align:center;'>{PCT_CM}%</td><td style='text-align:center;' class='up-arrow'>⬆️</td></tr></tbody></table></div>"
+            filas += f"<tr><td><b>{row['Concepto']}</b></td><td style='text-align:right;'>{row['Ingreso_2026']:,}</td><td style='text-align:right;'>{row['Ingreso_2025']:,}</td><td style='text-align:right;'>{row['Var_Ingreso']:,}</td><td style='text-align:center;font-weight:600;color:#f4d068;'>{row['Pct_Ingreso']}%</td><td style='text-align:center;' class='up-arrow'>↑</td><td style='text-align:right;font-weight:600;'>{row['CM_2026']:,}</td><td style='text-align:right;'>{row['CM_2025']:,}</td><td style='text-align:right;'>{row['Var_CM']:,}</td><td style='text-align:center;font-weight:600;color:#f4d068;'>{row['Pct_CM']}%</td><td style='text-align:center;' class='up-arrow'>↑</td></tr>"
+        html_tabla = f"<div style='overflow-x:auto;'><table class='excel-table'><thead><tr><th rowspan='2'>CONCEPTO</th><th colspan='5'>INGRESO</th><th colspan='5'>CONT. MARGINAL</th></tr><tr><th>2026</th><th>2025</th><th>Var 25 VS 26</th><th>% Var</th><th>Tend.</th><th>2026</th><th>2025</th><th>Var 25 VS 26</th><th>% Var</th><th>Tend.</th></tr></thead><tbody>{filas}<tr class='total-row'><td>TOTAL GENERAL</td><td style='text-align:right;'>{TOTAL_ING_2026:,}</td><td style='text-align:right;'>{TOTAL_ING_2025:,}</td><td style='text-align:right;'>{DIF_ING:,}</td><td style='text-align:center;'>{PCT_ING}%</td><td style='text-align:center;' class='up-arrow'>↑</td><td style='text-align:right;'>{TOTAL_CM_2026:,}</td><td style='text-align:right;'>{TOTAL_CM_2025:,}</td><td style='text-align:right;'>{DIF_CM:,}</td><td style='text-align:center;'>{PCT_CM}%</td><td style='text-align:center;' class='up-arrow'>↑</td></tr></tbody></table></div>"
         st.html(html_tabla)
 
 with b2:
     with st.container(border=True):
         st.markdown("**Detalle por Día: Ticket Promedio y Asistencia**")
-        st.caption("Hoja `Analisis a Juego Actual`")
+        st.caption("Hoja Analisis a Juego Actual")
         filas_d = ""
         for _, r in df_ticket.iterrows():
             t_txt = f"${r['Ticket_Promedio']:,.2f}" if r["Ticket_Promedio"] > 0 else "-"
