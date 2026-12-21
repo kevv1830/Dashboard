@@ -4,14 +4,18 @@ import plotly.graph_objects as go
 
 st.set_page_config(
     page_title="Toros de Tijuana - KPIs Concretos 2026",
+    page_icon="⚾",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-# 1. CSS GLOBAL CORREGIDO (con st.markdown, NO st.html)
+# 1. CSS GLOBAL NEGRO Y DORADO
 st.markdown("""
 <style>
-    .stApp { background-color: #f8f9fa; }
+    .stApp {
+        background-color: #0b0b0b;
+        color: #f5f3eb;
+    }
     /* Header transparente para no perder el botón de la barra lateral */
     header[data-testid="stHeader"] {
         background: transparent !important;
@@ -21,24 +25,26 @@ st.markdown("""
         display: flex !important;
         visibility: visible !important;
         z-index: 999999;
+        color: #d4af37 !important;
     }
     [data-testid="stSidebar"] {
-        background-color: #ffffff;
-        border-right: 1px solid #e9ecef;
+        background-color: #101010;
+        border-right: 1px solid rgba(212, 175, 55, 0.35);
     }
     div[data-testid="stVerticalBlockBorderWrapper"] {
-        background-color: #ffffff !important;
+        background-color: #141414 !important;
         border-radius: 16px !important;
-        border: 1px solid #f0f2f5 !important;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important;
+        border: 1px solid rgba(212, 175, 55, 0.28) !important;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65) !important;
         padding: 16px !important;
     }
+    /* Tarjetas KPI Negro/Dorado */
     .kpi-card {
-        background-color: #ffffff;
+        background: linear-gradient(145deg, #181818, #111111);
         border-radius: 16px;
         padding: 16px 18px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-        border: 1px solid #f0f2f5;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+        border: 1px solid rgba(212, 175, 55, 0.35);
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -46,15 +52,16 @@ st.markdown("""
         min-height: 108px;
     }
     .kpi-info h6 {
-        color: #67748e;
+        color: #c5a059;
         font-size: 11px;
         font-weight: 700;
         margin: 0 0 4px 0;
         text-transform: uppercase;
+        letter-spacing: 0.5px;
         font-family: 'Segoe UI', sans-serif;
     }
     .kpi-info h3 {
-        color: #344767;
+        color: #ffffff;
         font-size: 21px;
         font-weight: 700;
         margin: 0 0 5px 0;
@@ -63,13 +70,15 @@ st.markdown("""
     .kpi-info p {
         font-size: 12px;
         margin: 0;
+        color: #b8b0a0;
         font-family: 'Segoe UI', sans-serif;
     }
-    .kpi-positive { color: #2dce89; font-weight: 700; }
+    .kpi-positive { color: #f4d068; font-weight: 700; }
     .kpi-negative { color: #f5365c; font-weight: 700; }
     .kpi-icon {
-        background-color: #1a202c;
-        color: #ffffff;
+        background-color: #0b0b0b;
+        color: #f4d068;
+        border: 1px solid #d4af37;
         width: 42px;
         height: 42px;
         border-radius: 12px;
@@ -78,39 +87,65 @@ st.markdown("""
         justify-content: center;
         font-size: 18px;
         flex-shrink: 0;
+        box-shadow: 0 0 12px rgba(212, 175, 55, 0.22);
     }
-    .page-title { font-size: 25px; font-weight: 700; color: #344767; margin-bottom: 0px; }
-    .page-subtitle { font-size: 13px; color: #67748e; margin-bottom: 14px; }
-    .section-title { font-size: 15px; font-weight: 700; color: #344767; margin: 12px 0 8px 0; }
+    .page-title {
+        font-size: 25px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 0px;
+    }
+    .page-subtitle {
+        font-size: 13px;
+        color: #a39b8b;
+        margin-bottom: 14px;
+    }
+    .breadcrumb {
+        font-size: 12px;
+        color: #c5a059;
+        margin-bottom: 4px;
+    }
+    .section-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: #f4d068;
+        margin: 12px 0 8px 0;
+        border-left: 3px solid #d4af37;
+        padding-left: 8px;
+    }
 
+    /* Tabla Negro/Dorado */
     .excel-table {
         width: 100%;
         border-collapse: collapse;
         font-size: 12.5px;
-        color: #344767;
+        color: #e8e3d8;
         font-family: 'Segoe UI', sans-serif;
     }
     .excel-table th {
-        background-color: #b30000;
-        color: white;
+        background-color: #1f190c;
+        color: #f4d068;
         padding: 8px 6px;
         text-align: center;
         font-weight: 700;
-        border: 1px solid #800000;
+        border: 1px solid #d4af37;
         font-size: 11.5px;
     }
     .excel-table td {
         padding: 7px 6px;
-        border-bottom: 1px solid #f0f2f5;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.14);
     }
-    .excel-table tr:nth-child(even) { background-color: #fafafa; }
+    .excel-table tr:nth-child(even) {
+        background-color: rgba(212, 175, 55, 0.03);
+    }
     .excel-table tr.total-row td {
         font-weight: 800;
-        background-color: #f0f2f5;
-        border-top: 2px solid #344767;
-        border-bottom: 2px solid #344767;
+        background-color: #1c1609;
+        color: #ffd700;
+        border-top: 2px solid #d4af37;
+        border-bottom: 2px solid #d4af37;
     }
-    .up-arrow { color: #2dce89; font-weight: bold; }
+    .up-arrow { color: #f4d068; font-weight: bold; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -173,7 +208,7 @@ INGRESO_PROM_GLOBAL = dias_activos["Ingreso_Dia"].mean()
 
 # 3. BARRA LATERAL
 with st.sidebar:
-    st.markdown("### Toros de Tijuana")
+    st.markdown("### ⚾ Toros de Tijuana")
     st.caption("KPIs Concretos • Juego #54")
     st.markdown("---")
 
@@ -223,7 +258,7 @@ st.html("""
 <div class="page-subtitle">Ganancias, costos, áreas que más y menos ingresan, ticket promedio, asistencia y comparativa por juego.</div>
 """)
 
-# 5. FILA SUPERIOR (BOCETO: Ganancias, Pérdidas, Mantener, Área que más ingresa)
+# 5. FILA SUPERIOR (Ganancias, Pérdidas, Mantener, Área que más ingresa)
 c1, c2, c3, c4 = st.columns(4)
 
 with c1:
@@ -238,8 +273,8 @@ with c3:
 with c4:
     st.html(f'<div class="kpi-card"><div class="kpi-info"><h6>Área que más ingresa</h6><h3>{df_max["Concepto"]}</h3><p><span class="kpi-positive">${df_max["Ingreso_2026"]:,}k (+{df_max["Pct_Ingreso"]}%)</span></p></div><div class="kpi-icon">🏆</div></div>')
 
-# 6. BLOQUE IZQUIERDO + COMPARATIVA CENTRAL (BOCETO)
-st.markdown('<div class="section-title"> Indicadores Concretos del Juego Actual (#54)</div>', unsafe_allow_html=True)
+# 6. BLOQUE IZQUIERDO + COMPARATIVA CENTRAL
+st.markdown('<div class="section-title">📌 Indicadores Concretos del Juego Actual (#54)</div>', unsafe_allow_html=True)
 left_col, right_col = st.columns([1.05, 2.25])
 
 with left_col:
@@ -251,27 +286,36 @@ with left_col:
         st.html(f'<div class="kpi-card"><div class="kpi-info"><h6>Asistencia ({asis["No_Juego"]} Juegos)</h6><h3>{asis["Promedio_2026"]:,} prom.</h3><p><span class="kpi-positive">▲ +{asis["Pct_Var"]}%</span> • Total {asis["Total_2026"]:,}</p></div><div class="kpi-icon">👥</div></div>')
 
 with right_col:
-    # Cuadro Comparativo # Juego 2026 vs 2025 (sin pastel, barras)
     with st.container(border=True):
-        st.html(f'<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><div><span style="font-size:17px; font-weight:700; color:#344767;">Comparativa Juego #{asis["No_Juego"]} — 2026 vs 2025 (Base)</span><div style="font-size:12px; color:#67748e;">Ranking de áreas por ingreso (barras ordenadas de mayor a menor)</div></div><div style="background:#1a202c; color:#fff; padding:6px 12px; border-radius:10px; font-weight:700; font-size:13px;"># Juego {asis["No_Juego"]}</div></div>')
+        st.html(f'<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><div><span style="font-size:17px; font-weight:700; color:#ffffff;">Comparativa Juego #{asis["No_Juego"]} — 2026 vs 2025 (Base)</span><div style="font-size:12px; color:#a39b8b;">Ranking de áreas por ingreso (barras doradas)</div></div><div style="background:#0b0b0b; color:#f4d068; border:1px solid #d4af37; padding:6px 12px; border-radius:10px; font-weight:700; font-size:13px;"># Juego {asis["No_Juego"]}</div></div>')
 
         col_26 = "Ingreso_2026" if metrica_grafico == "Ingreso Total" else "CM_2026"
         col_25 = "Ingreso_2025" if metrica_grafico == "Ingreso Total" else "CM_2025"
         df_sorted = df.sort_values(by=col_26, ascending=True)
 
         fig_rank = go.Figure()
-        fig_rank.add_trace(go.Bar(y=df_sorted["Concepto"], x=df_sorted[col_25], name='2025', orientation='h', marker_color='#cbd5e1', hovertemplate='%{y}<br>2025: $%{x:,}k<extra></extra>'))
-        fig_rank.add_trace(go.Bar(y=df_sorted["Concepto"], x=df_sorted[col_26], name='2026', orientation='h', marker_color='#4caf50', hovertemplate='%{y}<br>2026: $%{x:,}k<extra></extra>'))
+        fig_rank.add_trace(go.Bar(
+            y=df_sorted["Concepto"], x=df_sorted[col_25], name='2025',
+            orientation='h', marker_color='#4a4335',
+            marker_line_color='#d4af37', marker_line_width=0.5,
+            hovertemplate='%{y}<br>2025: $%{x:,}k<extra></extra>'
+        ))
+        fig_rank.add_trace(go.Bar(
+            y=df_sorted["Concepto"], x=df_sorted[col_26], name='2026',
+            orientation='h', marker_color='#d4af37',
+            marker_line_color='#fff3c4', marker_line_width=0.5,
+            hovertemplate='%{y}<br>2026: $%{x:,}k<extra></extra>'
+        ))
         fig_rank.update_layout(
-            barmode='group', height=290, margin=dict(l=10, r=10, t=10, b=25),
+            barmode='group', height=290, margin=dict(l=10, r=10, t=25, b=25),
             paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)',
-            xaxis=dict(gridcolor='#f0f2f5', title="Miles de MXN"), yaxis=dict(showgrid=False),
-            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
-            font=dict(color='#67748e', size=11)
+            xaxis=dict(gridcolor='rgba(212, 175, 55, 0.16)', title="Miles de MXN", color='#c9c2b2'),
+            yaxis=dict(showgrid=False, color='#e8e3d8'),
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1, font=dict(color='#f4d068')),
+            font=dict(color='#c9c2b2', size=11)
         )
         st.plotly_chart(fig_rank, use_container_width=True)
 
-    # Debajo: dos gráficas de barras concretas (Ingreso x Día y Ticket/Asistencia)
     sub1, sub2 = st.columns(2)
     with sub1:
         with st.container(border=True):
@@ -279,17 +323,19 @@ with right_col:
             df_d = df_ticket[df_ticket["Ingreso_Dia"] > 0]
             fig_dia = go.Figure(go.Bar(
                 x=df_d["Dia"], y=df_d["Ingreso_Dia"],
-                marker_color='#4caf50',
+                marker_color='#d4af37',
+                marker_line_color='#fff3c4', marker_line_width=0.5,
                 text=df_d["Ingreso_Dia"].apply(lambda x: f"${x/1e6:.2f}M"),
                 textposition='auto',
+                textfont=dict(color='#0b0b0b', weight='bold'),
                 hovertemplate='<b>%{x}</b><br>Ingreso: $%{y:,}<extra></extra>'
             ))
             fig_dia.update_layout(
                 height=230, margin=dict(l=10, r=10, t=10, b=25),
                 paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)',
-                yaxis=dict(gridcolor='#f0f2f5', title="MXN"),
-                xaxis=dict(showgrid=False),
-                font=dict(color='#67748e', size=11)
+                yaxis=dict(gridcolor='rgba(212, 175, 55, 0.16)', title="MXN", color='#c9c2b2'),
+                xaxis=dict(showgrid=False, color='#e8e3d8'),
+                font=dict(color='#c9c2b2', size=11)
             )
             st.plotly_chart(fig_dia, use_container_width=True)
 
@@ -299,21 +345,23 @@ with right_col:
             df_d = df_ticket[df_ticket["Asistencia_Dia"] > 0]
             fig_as = go.Figure(go.Bar(
                 x=df_d["Dia"], y=df_d["Asistencia_Dia"],
-                marker_color='#1a202c',
+                marker_color='#c5a059',
+                marker_line_color='#f4d068', marker_line_width=0.5,
                 text=df_d["Asistencia_Dia"].apply(lambda x: f"{x:,}"),
                 textposition='auto',
+                textfont=dict(color='#0b0b0b', weight='bold'),
                 hovertemplate='<b>%{x}</b><br>Asistencia: %{y:,}<extra></extra>'
             ))
             fig_as.update_layout(
                 height=230, margin=dict(l=10, r=10, t=10, b=25),
                 paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)',
-                yaxis=dict(gridcolor='#f0f2f5', title="Personas"),
-                xaxis=dict(showgrid=False),
-                font=dict(color='#67748e', size=11)
+                yaxis=dict(gridcolor='rgba(212, 175, 55, 0.16)', title="Personas", color='#c9c2b2'),
+                xaxis=dict(showgrid=False, color='#e8e3d8'),
+                font=dict(color='#c9c2b2', size=11)
             )
             st.plotly_chart(fig_as, use_container_width=True)
 
-# 7. SECCIÓN INFERIOR: TABLAS CORREGIDAS CON st.html (SIN SANGRIAS)
+# 7. SECCIÓN INFERIOR: TABLAS
 b1, b2 = st.columns([1.7, 1.3])
 
 with b1:
@@ -322,7 +370,7 @@ with b1:
         st.caption("Cifras en miles de pesos • Hoja `Para present`")
         filas = ""
         for _, row in df.iterrows():
-            filas += f"<tr><td><b>{row['Concepto']}</b></td><td style='text-align:right;'>{row['Ingreso_2026']:,}</td><td style='text-align:right;'>{row['Ingreso_2025']:,}</td><td style='text-align:right;'>{row['Var_Ingreso']:,}</td><td style='text-align:center;font-weight:600;'>{row['Pct_Ingreso']}%</td><td style='text-align:center;' class='up-arrow'>⬆️</td><td style='text-align:right;font-weight:600;'>{row['CM_2026']:,}</td><td style='text-align:right;'>{row['CM_2025']:,}</td><td style='text-align:right;'>{row['Var_CM']:,}</td><td style='text-align:center;font-weight:600;'>{row['Pct_CM']}%</td><td style='text-align:center;' class='up-arrow'>⬆️</td></tr>"
+            filas += f"<tr><td><b>{row['Concepto']}</b></td><td style='text-align:right;'>{row['Ingreso_2026']:,}</td><td style='text-align:right;'>{row['Ingreso_2025']:,}</td><td style='text-align:right;'>{row['Var_Ingreso']:,}</td><td style='text-align:center;font-weight:600;color:#f4d068;'>{row['Pct_Ingreso']}%</td><td style='text-align:center;' class='up-arrow'>⬆️</td><td style='text-align:right;font-weight:600;'>{row['CM_2026']:,}</td><td style='text-align:right;'>{row['CM_2025']:,}</td><td style='text-align:right;'>{row['Var_CM']:,}</td><td style='text-align:center;font-weight:600;color:#f4d068;'>{row['Pct_CM']}%</td><td style='text-align:center;' class='up-arrow'>⬆️</td></tr>"
         html_tabla = f"<div style='overflow-x:auto;'><table class='excel-table'><thead><tr><th rowspan='2'>CONCEPTO</th><th colspan='5'>INGRESO</th><th colspan='5'>CONT. MARGINAL</th></tr><tr><th>2026</th><th>2025</th><th>Var 25 VS 26</th><th>% Var</th><th>Var</th><th>2026</th><th>2025</th><th>Var 25 VS 26</th><th>% Var</th><th>Var</th></tr></thead><tbody>{filas}<tr class='total-row'><td>TOTAL GENERAL</td><td style='text-align:right;'>{TOTAL_ING_2026:,}</td><td style='text-align:right;'>{TOTAL_ING_2025:,}</td><td style='text-align:right;'>{DIF_ING:,}</td><td style='text-align:center;'>{PCT_ING}%</td><td style='text-align:center;' class='up-arrow'>⬆️</td><td style='text-align:right;'>{TOTAL_CM_2026:,}</td><td style='text-align:right;'>{TOTAL_CM_2025:,}</td><td style='text-align:right;'>{DIF_CM:,}</td><td style='text-align:center;'>{PCT_CM}%</td><td style='text-align:center;' class='up-arrow'>⬆️</td></tr></tbody></table></div>"
         st.html(html_tabla)
 
@@ -335,6 +383,6 @@ with b2:
             t_txt = f"${r['Ticket_Promedio']:,.2f}" if r["Ticket_Promedio"] > 0 else "-"
             i_txt = f"${r['Ingreso_Dia']:,}" if r["Ingreso_Dia"] > 0 else "-"
             a_txt = f"{r['Asistencia_Dia']:,}" if r["Asistencia_Dia"] > 0 else "-"
-            filas_d += f"<tr><td><b>{r['Dia']}</b></td><td style='text-align:right;'>{t_txt}</td><td style='text-align:right;'>{i_txt}</td><td style='text-align:right;font-weight:600;'>{a_txt}</td></tr>"
+            filas_d += f"<tr><td><b>{r['Dia']}</b></td><td style='text-align:right;'>{t_txt}</td><td style='text-align:right;'>{i_txt}</td><td style='text-align:right;font-weight:600;color:#f4d068;'>{a_txt}</td></tr>"
         html_dias = f"<div style='overflow-x:auto;'><table class='excel-table'><thead><tr><th>DÍA</th><th>TICKET PROMEDIO</th><th>INGRESO X DÍA</th><th>ASISTENCIA</th></tr></thead><tbody>{filas_d}</tbody></table></div>"
         st.html(html_dias)
