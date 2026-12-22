@@ -416,7 +416,7 @@ df_min = df_base[df_base["Ingreso_2025"] > 0].sort_values("Ingreso_2026", ascend
 # ==========================================
 # ENCABEZADO + BOTÓN REAL DE DESCARGA
 # ==========================================
-top_c1, top_c2 = st.columns([3.2, 1])
+top_c1 = st.columns([3.2, 1])
 
 with top_c1:
     if logo_b64:
