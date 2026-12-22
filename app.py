@@ -3,7 +3,7 @@ import pandas as pd
 import plotly.graph_objects as go
 
 st.set_page_config(
-    page_title="Toros de Tijuana - KPIs Concretos 2026",
+    page_title="Operaciones | Toros de Tijuana 2026",
     page_icon="↑",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -210,8 +210,8 @@ INGRESO_PROM_GLOBAL = dias_activos["Ingreso_Dia"].mean()
 
 # 3. BARRA LATERAL (sin emojis)
 with st.sidebar:
-    st.markdown("### → TOROS DE TIJUANA")
-    st.caption("KPIs Concretos • Juego #54")
+    st.markdown("TOROS DE TIJUANA")
+    st.caption("KPIs Concretos")
     st.markdown("---")
 
     dia_sel = st.selectbox(
@@ -255,7 +255,7 @@ df_min = df_base[df_base["Ingreso_2025"] > 0].sort_values("Ingreso_2026", ascend
 
 # 4. ENCABEZADO
 st.html("""
-<div class="breadcrumb">Páginas → Toros de Tijuana → Análisis a Juego Actual (#54)</div>
+<div class="breadcrumb">Toros de Tijuana → Análisis en Actualidad</div>
 <div class="page-title">Dashboard Concreto de Ingresos y Operación 2026</div>
 <div class="page-subtitle">Ganancias, costos, áreas que más y menos ingresan, ticket promedio, asistencia y comparativa por juego.</div>
 """)
@@ -276,7 +276,7 @@ with c4:
     st.html(f'<div class="kpi-card"><div class="kpi-info"><h6>Área que más ingresa</h6><h3>{df_max["Concepto"]}</h3><p><span class="kpi-positive">${df_max["Ingreso_2026"]:,}k (+{df_max["Pct_Ingreso"]}%)</span></p></div><div class="kpi-icon">↗</div></div>')
 
 # 6. BLOQUE IZQUIERDO + COMPARATIVA CENTRAL
-st.markdown('<div class="section-title">→ Indicadores Concretos del Juego Actual (#54)</div>', unsafe_allow_html=True)
+st.markdown('<div class="section-title">→ Indicadores Concretos del Juego Actual</div>', unsafe_allow_html=True)
 left_col, right_col = st.columns([1.05, 2.25])
 
 with left_col:
@@ -369,7 +369,7 @@ b1, b2 = st.columns([1.7, 1.3])
 with b1:
     with st.container(border=True):
         st.markdown(f"**Tabla de Datos: {vista_tabla}**")
-        st.caption("Cifras en miles de pesos • Hoja Para present")
+        st.caption("Cifras en miles de pesos")
         filas = ""
         for _, row in df.iterrows():
             filas += f"<tr><td><b>{row['Concepto']}</b></td><td style='text-align:right;'>{row['Ingreso_2026']:,}</td><td style='text-align:right;'>{row['Ingreso_2025']:,}</td><td style='text-align:right;'>{row['Var_Ingreso']:,}</td><td style='text-align:center;font-weight:600;color:#f4d068;'>{row['Pct_Ingreso']}%</td><td style='text-align:center;' class='up-arrow'>↑</td><td style='text-align:right;font-weight:600;'>{row['CM_2026']:,}</td><td style='text-align:right;'>{row['CM_2025']:,}</td><td style='text-align:right;'>{row['Var_CM']:,}</td><td style='text-align:center;font-weight:600;color:#f4d068;'>{row['Pct_CM']}%</td><td style='text-align:center;' class='up-arrow'>↑</td></tr>"
@@ -379,7 +379,6 @@ with b1:
 with b2:
     with st.container(border=True):
         st.markdown("**Detalle por Día: Ticket Promedio y Asistencia**")
-        st.caption("Hoja Analisis a Juego Actual")
         filas_d = ""
         for _, r in df_ticket.iterrows():
             t_txt = f"${r['Ticket_Promedio']:,.2f}" if r["Ticket_Promedio"] > 0 else "-"
