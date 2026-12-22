@@ -109,7 +109,7 @@ st.markdown("""
         margin-top: 3px;
     }
 
-    /* TARJETAS KPI UNIFICADAS EN CHAMPAGNE / MARFIL */
+    /* TARJETAS KPI CHAMPAGNE */
     .stat-card-light {
         background: linear-gradient(135deg, #fffdf8 0%, #f6e7c6 58%, #e2c27e 100%);
         border-radius: 22px;
@@ -271,30 +271,30 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ==========================================
-# DATOS EXACTOS DEL EXCEL (INCLUYENDO 2024)
+# DATOS EXACTOS DEL EXCEL (SOLO 2026 vs 2025)
 # ==========================================
 @st.cache_data
 def cargar_datos():
     tabla1 = [
-        {"Concepto": "Taquilla (Boleto movil)", "Ingreso_2026": 43537, "Ingreso_2025": 24527, "Var_Ingreso": 19010, "Pct_Ingreso": 78, "CM_2026": 42667, "CM_2025": 24037, "Var_CM": 18630, "Pct_CM": 78, "Ingreso_2024": 16014, "Var_24_26": 27523, "Pct_24_26": 172},
-        {"Concepto": "Estacionamiento", "Ingreso_2026": 4266, "Ingreso_2025": 3191, "Var_Ingreso": 1075, "Pct_Ingreso": 34, "CM_2026": 4266, "CM_2025": 3191, "Var_CM": 1075, "Pct_CM": 34, "Ingreso_2024": 3649, "Var_24_26": 616, "Pct_24_26": 17},
-        {"Concepto": "Tiendas Toroshop (Estadio)", "Ingreso_2026": 26144, "Ingreso_2025": 17822, "Var_Ingreso": 8322, "Pct_Ingreso": 47, "CM_2026": 13072, "CM_2025": 7664, "Var_CM": 5408, "Pct_CM": 71, "Ingreso_2024": 18919, "Var_24_26": 7225, "Pct_24_26": 38},
-        {"Concepto": "Ambulantes", "Ingreso_2026": 1003, "Ingreso_2025": 861, "Var_Ingreso": 142, "Pct_Ingreso": 16, "CM_2026": 1003, "CM_2025": 861, "Var_CM": 142, "Pct_CM": 16, "Ingreso_2024": 745, "Var_24_26": 258, "Pct_24_26": 35},
-        {"Concepto": "Locales Propios", "Ingreso_2026": 18288, "Ingreso_2025": 13309, "Var_Ingreso": 4979, "Pct_Ingreso": 37, "CM_2026": 11156, "CM_2025": 6255, "Var_CM": 4901, "Pct_CM": 78, "Ingreso_2024": 14723, "Var_24_26": 3565, "Pct_24_26": 24},
-        {"Concepto": "Concesiones (Externos)", "Ingreso_2026": 3278, "Ingreso_2025": 1114, "Var_Ingreso": 2165, "Pct_Ingreso": 194, "CM_2026": 3278, "CM_2025": 1114, "Var_CM": 2165, "Pct_CM": 194, "Ingreso_2024": 1317, "Var_24_26": 1961, "Pct_24_26": 149},
-        {"Concepto": "Torobar", "Ingreso_2026": 6533, "Ingreso_2025": 4782, "Var_Ingreso": 1751, "Pct_Ingreso": 37, "CM_2026": 4639, "CM_2025": 3252, "Var_CM": 1387, "Pct_CM": 43, "Ingreso_2024": 6090, "Var_24_26": 444, "Pct_24_26": 7},
-        {"Concepto": "Barras", "Ingreso_2026": 39633, "Ingreso_2025": 25975, "Var_Ingreso": 13658, "Pct_Ingreso": 53, "CM_2026": 27743, "CM_2025": 17663, "Var_CM": 10080, "Pct_CM": 57, "Ingreso_2024": 30704, "Var_24_26": 8929, "Pct_24_26": 29},
-        {"Concepto": "Socios comerciales *", "Ingreso_2026": 0, "Ingreso_2025": 0, "Var_Ingreso": 0, "Pct_Ingreso": 0, "CM_2026": 0, "CM_2025": 0, "Var_CM": 0, "Pct_CM": 0, "Ingreso_2024": 0, "Var_24_26": 0, "Pct_24_26": 0},
+        {"Concepto": "Taquilla (Boleto movil)", "Ingreso_2026": 43537, "Ingreso_2025": 24527, "Var_Ingreso": 19010, "Pct_Ingreso": 78, "CM_2026": 42667, "CM_2025": 24037, "Var_CM": 18630, "Pct_CM": 78},
+        {"Concepto": "Estacionamiento", "Ingreso_2026": 4266, "Ingreso_2025": 3191, "Var_Ingreso": 1075, "Pct_Ingreso": 34, "CM_2026": 4266, "CM_2025": 3191, "Var_CM": 1075, "Pct_CM": 34},
+        {"Concepto": "Tiendas Toroshop (Estadio)", "Ingreso_2026": 26144, "Ingreso_2025": 17822, "Var_Ingreso": 8322, "Pct_Ingreso": 47, "CM_2026": 13072, "CM_2025": 7664, "Var_CM": 5408, "Pct_CM": 71},
+        {"Concepto": "Ambulantes", "Ingreso_2026": 1003, "Ingreso_2025": 861, "Var_Ingreso": 142, "Pct_Ingreso": 16, "CM_2026": 1003, "CM_2025": 861, "Var_CM": 142, "Pct_CM": 16},
+        {"Concepto": "Locales Propios", "Ingreso_2026": 18288, "Ingreso_2025": 13309, "Var_Ingreso": 4979, "Pct_Ingreso": 37, "CM_2026": 11156, "CM_2025": 6255, "Var_CM": 4901, "Pct_CM": 78},
+        {"Concepto": "Concesiones (Externos)", "Ingreso_2026": 3278, "Ingreso_2025": 1114, "Var_Ingreso": 2165, "Pct_Ingreso": 194, "CM_2026": 3278, "CM_2025": 1114, "Var_CM": 2165, "Pct_CM": 194},
+        {"Concepto": "Torobar", "Ingreso_2026": 6533, "Ingreso_2025": 4782, "Var_Ingreso": 1751, "Pct_Ingreso": 37, "CM_2026": 4639, "CM_2025": 3252, "Var_CM": 1387, "Pct_CM": 43},
+        {"Concepto": "Barras", "Ingreso_2026": 39633, "Ingreso_2025": 25975, "Var_Ingreso": 13658, "Pct_Ingreso": 53, "CM_2026": 27743, "CM_2025": 17663, "Var_CM": 10080, "Pct_CM": 57},
+        {"Concepto": "Socios comerciales *", "Ingreso_2026": 0, "Ingreso_2025": 0, "Var_Ingreso": 0, "Pct_Ingreso": 0, "CM_2026": 0, "CM_2025": 0, "Var_CM": 0, "Pct_CM": 0},
     ]
 
     tabla2 = [
-        {"Concepto": "Taquilla (Boletomovil)", "Ingreso_2026": 43537, "Ingreso_2025": 24527, "Var_Ingreso": 19010, "Pct_Ingreso": 78, "CM_2026": 42667, "CM_2025": 24037, "Var_CM": 18630, "Pct_CM": 78, "Ingreso_2024": 16014, "Var_24_26": 27523, "Pct_24_26": 172},
-        {"Concepto": "Estacionamiento", "Ingreso_2026": 4266, "Ingreso_2025": 3191, "Var_Ingreso": 1075, "Pct_Ingreso": 34, "CM_2026": 4266, "CM_2025": 3191, "Var_CM": 1075, "Pct_CM": 34, "Ingreso_2024": 3649, "Var_24_26": 616, "Pct_24_26": 17},
-        {"Concepto": "Tiendas Toroshop (Estadio)", "Ingreso_2026": 26144, "Ingreso_2025": 17822, "Var_Ingreso": 8322, "Pct_Ingreso": 47, "CM_2026": 13072, "CM_2025": 7664, "Var_CM": 5408, "Pct_CM": 71, "Ingreso_2024": 18919, "Var_24_26": 7225, "Pct_24_26": 38},
-        {"Concepto": "Alimentos", "Ingreso_2026": 22569, "Ingreso_2025": 15283, "Var_Ingreso": 7286, "Pct_Ingreso": 48, "CM_2026": 15436, "CM_2025": 8229, "Var_CM": 7207, "Pct_CM": 88, "Ingreso_2024": 16785, "Var_24_26": 5784, "Pct_24_26": 34},
-        {"Concepto": "Torobar", "Ingreso_2026": 6533, "Ingreso_2025": 4782, "Var_Ingreso": 1751, "Pct_Ingreso": 37, "CM_2026": 4639, "CM_2025": 3252, "Var_CM": 1387, "Pct_CM": 43, "Ingreso_2024": 6090, "Var_24_26": 444, "Pct_24_26": 7},
-        {"Concepto": "Barras", "Ingreso_2026": 39633, "Ingreso_2025": 25975, "Var_Ingreso": 13658, "Pct_Ingreso": 53, "CM_2026": 27743, "CM_2025": 17663, "Var_CM": 10080, "Pct_CM": 57, "Ingreso_2024": 30704, "Var_24_26": 8929, "Pct_24_26": 29},
-        {"Concepto": "Socios comerciales *", "Ingreso_2026": 0, "Ingreso_2025": 0, "Var_Ingreso": 0, "Pct_Ingreso": 0, "CM_2026": 0, "CM_2025": 0, "Var_CM": 0, "Pct_CM": 0, "Ingreso_2024": 0, "Var_24_26": 0, "Pct_24_26": 0},
+        {"Concepto": "Taquilla (Boletomovil)", "Ingreso_2026": 43537, "Ingreso_2025": 24527, "Var_Ingreso": 19010, "Pct_Ingreso": 78, "CM_2026": 42667, "CM_2025": 24037, "Var_CM": 18630, "Pct_CM": 78},
+        {"Concepto": "Estacionamiento", "Ingreso_2026": 4266, "Ingreso_2025": 3191, "Var_Ingreso": 1075, "Pct_Ingreso": 34, "CM_2026": 4266, "CM_2025": 3191, "Var_CM": 1075, "Pct_CM": 34},
+        {"Concepto": "Tiendas Toroshop (Estadio)", "Ingreso_2026": 26144, "Ingreso_2025": 17822, "Var_Ingreso": 8322, "Pct_Ingreso": 47, "CM_2026": 13072, "CM_2025": 7664, "Var_CM": 5408, "Pct_CM": 71},
+        {"Concepto": "Alimentos", "Ingreso_2026": 22569, "Ingreso_2025": 15283, "Var_Ingreso": 7286, "Pct_Ingreso": 48, "CM_2026": 15436, "CM_2025": 8229, "Var_CM": 7207, "Pct_CM": 88},
+        {"Concepto": "Torobar", "Ingreso_2026": 6533, "Ingreso_2025": 4782, "Var_Ingreso": 1751, "Pct_Ingreso": 37, "CM_2026": 4639, "CM_2025": 3252, "Var_CM": 1387, "Pct_CM": 43},
+        {"Concepto": "Barras", "Ingreso_2026": 39633, "Ingreso_2025": 25975, "Var_Ingreso": 13658, "Pct_Ingreso": 53, "CM_2026": 27743, "CM_2025": 17663, "Var_CM": 10080, "Pct_CM": 57},
+        {"Concepto": "Socios comerciales *", "Ingreso_2026": 0, "Ingreso_2025": 0, "Var_Ingreso": 0, "Pct_Ingreso": 0, "CM_2026": 0, "CM_2025": 0, "Var_CM": 0, "Pct_CM": 0},
     ]
 
     asistencia = {
@@ -322,7 +322,6 @@ def cargar_datos():
 df_t1, df_t2, asis, df_ticket = cargar_datos()
 
 TOTAL_ING_2026, TOTAL_ING_2025, DIF_ING, PCT_ING = 142682, 91581, 51101, 56
-TOTAL_ING_2024, DIF_24_26, PCT_24_26 = 92160, 50522, 55
 TOTAL_CM_2026, TOTAL_CM_2025, DIF_CM, PCT_CM = 107823, 64036, 43787, 68
 COSTO_MERMA = TOTAL_ING_2026 - TOTAL_CM_2026
 
@@ -410,7 +409,7 @@ with top_c2:
     )
 
 # ==========================================
-# FILA 1: 4 TARJETAS KPI TODAS CHAMPAGNE
+# FILA 1: 4 TARJETAS KPI CHAMPAGNE
 # ==========================================
 k1, k2, k3, k4 = st.columns(4)
 
@@ -486,8 +485,7 @@ with k4:
     """)
 
 # ==========================================
-# TARJETA CENTRAL: GRÁFICA CÁPSULA CORREGIDA
-# (El tope superior = valor exacto de 2026)
+# GRÁFICA CENTRAL: CÁPSULAS CON VALORES EXACTOS
 # ==========================================
 with st.container(border=True):
     col_title, col_pills = st.columns([2.2, 1.3])
@@ -495,7 +493,7 @@ with st.container(border=True):
         st.html(
             f'<div style="font-size:20px; font-weight:800; color:#ffffff;">Ingresos y Crecimiento por Área (Juego #54)</div>'
             f'<div style="font-size:12.5px; color:#b0a692; margin-top:2px;">'
-            f'${TOTAL_ING_2026:,}k en 2026 vs ${TOTAL_ING_2025:,}k en 2025 y ${TOTAL_ING_2024:,}k en 2024 (valores exactos de Excel)</div>'
+            f'${TOTAL_ING_2026:,}k en 2026 vs ${TOTAL_ING_2025:,}k en 2025 (valores exactos de Excel)</div>'
             f'<div style="display:flex; gap:16px; margin-top:8px; font-size:12px; color:#d4c5a3;">'
             f'<span><span style="background:#161410; border:1px solid #d4af37; display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px;"></span>Base 2025</span>'
             f'<span><span style="background:#d4af37; display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px;"></span>Crecimiento hasta 2026</span>'
@@ -520,28 +518,21 @@ with st.container(border=True):
     ]
 
     max_val = df_plot[col_26].max() if len(df_plot) else 100
-    # Espacio pequeño centrado en la frontera 2025 (no suma al tope de 2026)
     half_gap = max_val * 0.008
 
     y_base_2025 = (df_plot[col_25] - half_gap).clip(lower=0.5)
     base_crecimiento = df_plot[col_25] + half_gap
-    # Altura tal que (base_crecimiento + altura) == valor EXACTO 2026
     h_crecimiento = (df_plot[col_26] - base_crecimiento).clip(lower=0.5)
 
     fig_capsule = go.Figure()
 
-    # Cápsula inferior: Base 2025
     fig_capsule.add_trace(go.Bar(
         x=x_vals,
         y=y_base_2025,
         base=[0] * len(df_plot),
         width=0.38,
         name="Base 2025",
-        marker=dict(
-            color="#161410",
-            line=dict(color="#d4af37", width=1.2),
-            cornerradius=18
-        ),
+        marker=dict(color="#161410", line=dict(color="#d4af37", width=1.2), cornerradius=18),
         customdata=df_plot[["Concepto", col_25, col_26, "Var_Ingreso", "Pct_Ingreso"]].values,
         hovertemplate=(
             '<b>%{customdata[0]}</b><br>'
@@ -551,7 +542,6 @@ with st.container(border=True):
         )
     ))
 
-    # Cápsula superior: Crecimiento 2025 -> 2026 (tope exacto en 2026)
     fig_capsule.add_trace(go.Bar(
         x=x_vals,
         y=h_crecimiento,
@@ -671,13 +661,13 @@ with sub2:
         st.plotly_chart(fig_as, use_container_width=True)
 
 # ==========================================
-# TABLA DE DESGLOSE A ANCHO COMPLETO (CON 2024)
+# TABLA DE DESGLOSE A ANCHO COMPLETO (2026 vs 2025)
 # ==========================================
 with st.container(border=True):
     st.html(
         f'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">'
         f'<div><span style="font-size:18px;font-weight:800;color:#ffffff;">{vista_tabla}</span>'
-        f'<span style="font-size:12px;color:#b0a692;margin-left:10px;">Cifras en miles de pesos • Juego #54 • Análisis 2024 vs 2025 vs 2026</span></div>'
+        f'<span style="font-size:12px;color:#b0a692;margin-left:10px;">Cifras en miles de pesos • Juego #54 • Comparativo 25 vs 26</span></div>'
         f'<span style="font-size:12px;color:#f4d068;background:rgba(212,175,55,0.12);border:1px solid rgba(212,175,55,0.4);padding:4px 12px;border-radius:999px;">Datos validados de Excel</span>'
         f'</div>'
     )
@@ -691,39 +681,38 @@ with st.container(border=True):
             f"<td><b>{row['Concepto']}</b></td>"
             f"<td style='text-align:right;font-weight:800;color:#fff;'>${row['Ingreso_2026']:,}k</td>"
             f"<td style='text-align:right;color:#c9c2b2;'>${row['Ingreso_2025']:,}k</td>"
-            f"<td style='text-align:right;color:#a39b8b;'>${row['Ingreso_2024']:,}k</td>"
             f"<td><div class='bar-cell'><div class='mini-bar-bg'><div class='mini-bar-fill' style='width:{ancho_barra:.1f}%;'></div></div><span style='font-size:11.5px;color:#f4d068;font-weight:700;'>+${row['Var_Ingreso']:,}k</span></div></td>"
             f"<td style='text-align:center;'><span class='pill-var'>{row['Pct_Ingreso']}%</span></td>"
-            f"<td style='text-align:center;color:#f4d068;font-weight:700;'>+{row['Pct_24_26']}%</td>"
             f"<td style='text-align:center;' class='up-arrow'>↑</td>"
             f"<td style='text-align:right;font-weight:800;color:#fff;'>{row['CM_2026']:,}</td>"
             f"<td style='text-align:right;color:#c9c2b2;'>{row['CM_2025']:,}</td>"
             f"<td style='text-align:right;color:#f4d068;font-weight:700;'>{row['Var_CM']:,}</td>"
             f"<td style='text-align:center;'><span class='pill-var'>{row['Pct_CM']}%</span></td>"
+            f"<td style='text-align:center;' class='up-arrow'>↑</td>"
             f"</tr>"
         )
 
     html_tabla = (
         f"<div class='obsidian-table-wrap'><div style='overflow-x:auto;'><table class='excel-table'>"
         f"<thead>"
-        f"<tr><th rowspan='2'>CONCEPTO</th><th colspan='6'>INGRESO (MILES MXN)</th><th colspan='4'>CONTRIBUCIÓN MARGINAL</th></tr>"
+        f"<tr><th rowspan='2'>CONCEPTO</th><th colspan='5'>INGRESO (MILES MXN)</th><th colspan='5'>CONTRIBUCIÓN MARGINAL</th></tr>"
         f"<tr>"
-        f"<th>2026</th><th>2025</th><th>2024</th><th>Var 25 vs 26</th><th>% Var 25-26</th><th>% Var 24-26</th>"
-        f"<th>2026</th><th>2025</th><th>Var 25-26</th><th>% Var</th>"
+        f"<th>2026</th><th>2025</th><th>Var 25 vs 26</th><th>% Var</th><th>Tend.</th>"
+        f"<th>2026</th><th>2025</th><th>Var 25 vs 26</th><th>% Var</th><th>Tend.</th>"
         f"</tr></thead>"
         f"<tbody>{filas}"
         f"<tr class='total-row'>"
         f"<td>TOTAL GENERAL</td>"
         f"<td style='text-align:right;'>${TOTAL_ING_2026:,}k</td>"
         f"<td style='text-align:right;'>${TOTAL_ING_2025:,}k</td>"
-        f"<td style='text-align:right;'>${TOTAL_ING_2024:,}k</td>"
         f"<td style='text-align:right;'>+${DIF_ING:,}k</td>"
         f"<td style='text-align:center;'><span class='pill-var'>{PCT_ING}%</span></td>"
-        f"<td style='text-align:center;'>+{PCT_24_26}%</td>"
+        f"<td style='text-align:center;'>↑</td>"
         f"<td style='text-align:right;'>{TOTAL_CM_2026:,}</td>"
         f"<td style='text-align:right;'>{TOTAL_CM_2025:,}</td>"
         f"<td style='text-align:right;'>+{DIF_CM:,}</td>"
         f"<td style='text-align:center;'><span class='pill-var'>{PCT_CM}%</span></td>"
+        f"<td style='text-align:center;'>↑</td>"
         f"</tr></tbody></table></div></div>"
     )
     st.html(html_tabla)
