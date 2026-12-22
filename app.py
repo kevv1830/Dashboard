@@ -416,7 +416,7 @@ df_min = df_base[df_base["Ingreso_2025"] > 0].sort_values("Ingreso_2026", ascend
 # ==========================================
 # ENCABEZADO + BOTÓN REAL DE DESCARGA
 # ==========================================
-top_c1 = st.columns([3.2, 1])
+top_c1, top_c2 = st.columns([3.2, 1])
 
 with top_c1:
     if logo_b64:
@@ -429,19 +429,19 @@ with top_c1:
         f'<div class="page-subtitle">Toros de Tijuana — Resumen concreto del Juego #54, ticket promedio, asistencia y margen</div></div></div>'
     )
 
-#with top_c2:
+with top_c2:
     # Generar CSV real en memoria para el botón de descarga
-    #df_export = df_base.copy()
-    #df_export["Participacion_Ingreso_%"] = (df_export["Ingreso_2026"] / TOTAL_ING_2026 * 100).round(1)
-    #csv_bytes = df_export.to_csv(index=False).encode("utf-8-sig")
+    df_export = df_base.copy()
+    df_export["Participacion_Ingreso_%"] = (df_export["Ingreso_2026"] / TOTAL_ING_2026 * 100).round(1)
+    csv_bytes = df_export.to_csv(index=False).encode("utf-8-sig")
 
-    #st.download_button(
-        #label="↓ Descargar Reporte (CSV)",
-        #data=csv_bytes,
-        #file_name=f"Reporte_Toros_Tijuana_{vista_tabla.split()[0]}.csv",
-        #mime="text/csv",
-        #use_container_width=True
-    #)
+    st.download_button(
+        label="↓ Descargar Reporte (CSV)",
+        data=csv_bytes,
+        file_name=f"Reporte_Toros_Tijuana_{vista_tabla.split()[0]}.csv",
+        mime="text/csv",
+        use_container_width=True
+    )
 
 # ==========================================
 # FILA 1: 4 TARJETAS KPI CON SPARKLINES
