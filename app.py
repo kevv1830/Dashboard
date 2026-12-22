@@ -25,7 +25,7 @@ def obtener_logo_base64():
 logo_b64 = obtener_logo_base64()
 
 # ==========================================
-# CSS GLOBAL: NEGRO + TARJETAS MARFIL/DORADO + HOVER
+# CSS GLOBAL: NEGRO + TARJETAS MARFIL/DORADO + TABLAS ILUMINADAS
 # ==========================================
 st.markdown("""
 <style>
@@ -102,7 +102,6 @@ st.markdown("""
         position: relative;
         overflow: hidden;
     }
-    /* Destello diagonal al hacer hover */
     .kpi-card::after {
         content: "";
         position: absolute;
@@ -149,7 +148,6 @@ st.markdown("""
     .kpi-positive { color: #7a5200; font-weight: 800; }
     .kpi-negative { color: #a61e2e; font-weight: 800; }
 
-    /* Icono negro/dorado dentro de tarjeta clara */
     .kpi-icon {
         background-color: #121212;
         color: #f4d068;
@@ -192,53 +190,85 @@ st.markdown("""
         padding-left: 8px;
     }
 
-    /* TABLAS ESTILO NEGRO/DORADO CON HOVER Y PASTILLAS */
+    /* ==========================================
+       HOJA DE TABLA MARFIL / PERGAMINO ILUMINADO
+       ========================================== */
+    .table-sheet {
+        background: linear-gradient(180deg, #fffdf8 0%, #f7eed8 100%);
+        padding: 12px;
+        border-radius: 14px;
+        border: 1.5px solid #d4af37;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 18px rgba(212, 175, 55, 0.25);
+        margin-top: 8px;
+        transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+    .table-sheet:hover {
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75), 0 0 26px rgba(244, 208, 104, 0.45);
+        transform: translateY(-2px);
+    }
+
     .excel-table {
         width: 100%;
-        border-collapse: collapse;
+        border-collapse: separate;
+        border-spacing: 0;
         font-size: 12.5px;
-        color: #e8e3d8;
+        color: #1c1915;
         font-family: 'Segoe UI', sans-serif;
+        border-radius: 10px;
+        overflow: hidden;
     }
     .excel-table th {
-        background: linear-gradient(90deg, #2a2008, #1a1407);
-        color: #f4d068;
+        background: linear-gradient(90deg, #e4c374, #c89b36, #e4c374);
+        color: #141414;
         padding: 9px 6px;
         text-align: center;
-        font-weight: 700;
-        border: 1px solid rgba(212, 175, 55, 0.55);
+        font-weight: 800;
+        border: 1px solid #b38824;
         font-size: 11.5px;
         letter-spacing: 0.4px;
     }
     .excel-table td {
         padding: 8px 6px;
-        border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+        border-bottom: 1px solid #e2d3ad;
+        color: #1c1915;
         transition: background-color 0.2s ease;
     }
+    .excel-table tbody tr:nth-child(odd) {
+        background-color: #fffdf8;
+    }
     .excel-table tbody tr:nth-child(even) {
-        background-color: rgba(212, 175, 55, 0.035);
+        background-color: #f5e9cd;
     }
     .excel-table tbody tr:hover {
-        background-color: rgba(212, 175, 55, 0.18) !important;
+        background-color: #ffe8a3 !important;
     }
     .excel-table tr.total-row td {
         font-weight: 800;
-        background: linear-gradient(90deg, #2b2108, #1c1609);
-        color: #ffd700;
+        background: #141414 !important;
+        color: #ffd700 !important;
         border-top: 2px solid #d4af37;
         border-bottom: 2px solid #d4af37;
+        padding-top: 10px;
+        padding-bottom: 10px;
     }
+
+    /* Pastillas de % Var y Asistencia: negro con dorado para resaltar en hoja clara */
     .pill-var {
         display: inline-block;
-        background: linear-gradient(135deg, #fff6dc, #e5c878);
-        color: #141414;
+        background: #141414;
+        color: #f4d068;
+        border: 1px solid #b8922f;
         font-weight: 800;
-        padding: 2px 8px;
+        padding: 2px 9px;
         border-radius: 999px;
         font-size: 11px;
-        box-shadow: 0 0 8px rgba(212, 175, 55, 0.25);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
-    .up-arrow { color: #f4d068; font-weight: bold; font-size: 14px; }
+    .up-arrow {
+        color: #8a5a00;
+        font-weight: 900;
+        font-size: 15px;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -408,7 +438,6 @@ with right_col:
         col_25 = "Ingreso_2025" if metrica_grafico == "Ingreso Total" else "CM_2025"
         df_sorted = df.sort_values(by=col_26, ascending=True)
 
-        # Colores dinámicos: resaltar la barra más alta en champagne claro
         max_val = df_sorted[col_26].max() if len(df_sorted) else 0
         colores_26 = ['#ffe699' if v == max_val and v > 0 else '#d4af37' for v in df_sorted[col_26]]
 
@@ -495,7 +524,7 @@ with right_col:
             st.plotly_chart(fig_as, use_container_width=True)
 
 # ==========================================
-# SECCIÓN INFERIOR: TABLAS MEJORADAS
+# SECCIÓN INFERIOR: TABLAS EN HOJA MARFIL
 # ==========================================
 b1, b2 = st.columns([1.7, 1.3])
 
@@ -513,7 +542,7 @@ with b1:
                 f"<td style='text-align:right;'>{row['Var_Ingreso']:,}</td>"
                 f"<td style='text-align:center;'><span class='pill-var'>{row['Pct_Ingreso']}%</span></td>"
                 f"<td style='text-align:center;' class='up-arrow'>↑</td>"
-                f"<td style='text-align:right;font-weight:600;'>{row['CM_2026']:,}</td>"
+                f"<td style='text-align:right;font-weight:700;'>{row['CM_2026']:,}</td>"
                 f"<td style='text-align:right;'>{row['CM_2025']:,}</td>"
                 f"<td style='text-align:right;'>{row['Var_CM']:,}</td>"
                 f"<td style='text-align:center;'><span class='pill-var'>{row['Pct_CM']}%</span></td>"
@@ -521,15 +550,15 @@ with b1:
                 f"</tr>"
             )
         html_tabla = (
-            f"<div style='overflow-x:auto;'><table class='excel-table'>"
+            f"<div class='table-sheet'><div style='overflow-x:auto;'><table class='excel-table'>"
             f"<thead><tr><th rowspan='2'>CONCEPTO</th><th colspan='5'>INGRESO</th><th colspan='5'>CONT. MARGINAL</th></tr>"
             f"<tr><th>2026</th><th>2025</th><th>Var 25 VS 26</th><th>% Var</th><th>Tend.</th><th>2026</th><th>2025</th><th>Var 25 VS 26</th><th>% Var</th><th>Tend.</th></tr></thead>"
             f"<tbody>{filas}<tr class='total-row'><td>TOTAL GENERAL</td>"
             f"<td style='text-align:right;'>{TOTAL_ING_2026:,}</td><td style='text-align:right;'>{TOTAL_ING_2025:,}</td>"
             f"<td style='text-align:right;'>{DIF_ING:,}</td><td style='text-align:center;'><span class='pill-var'>{PCT_ING}%</span></td>"
-            f"<td style='text-align:center;' class='up-arrow'>↑</td><td style='text-align:right;'>{TOTAL_CM_2026:,}</td>"
+            f"<td style='text-align:center;' class='up-arrow' style='color:#ffd700;'>↑</td><td style='text-align:right;'>{TOTAL_CM_2026:,}</td>"
             f"<td style='text-align:right;'>{TOTAL_CM_2025:,}</td><td style='text-align:right;'>{DIF_CM:,}</td>"
-            f"<td style='text-align:center;'><span class='pill-var'>{PCT_CM}%</span></td><td style='text-align:center;' class='up-arrow'>↑</td></tr></tbody></table></div>"
+            f"<td style='text-align:center;'><span class='pill-var'>{PCT_CM}%</span></td><td style='text-align:center;' class='up-arrow' style='color:#ffd700;'>↑</td></tr></tbody></table></div></div>"
         )
         st.html(html_tabla)
 
@@ -543,5 +572,5 @@ with b2:
             i_txt = f"${r['Ingreso_Dia']:,}" if r["Ingreso_Dia"] > 0 else "-"
             a_txt = f"<span class='pill-var'>{r['Asistencia_Dia']:,}</span>" if r["Asistencia_Dia"] > 0 else "-"
             filas_d += f"<tr><td><b>{r['Dia']}</b></td><td style='text-align:right;'>{t_txt}</td><td style='text-align:right;'>{i_txt}</td><td style='text-align:right;'>{a_txt}</td></tr>"
-        html_dias = f"<div style='overflow-x:auto;'><table class='excel-table'><thead><tr><th>DÍA</th><th>TICKET PROMEDIO</th><th>INGRESO X DÍA</th><th>ASISTENCIA</th></tr></thead><tbody>{filas_d}</tbody></table></div>"
+        html_dias = f"<div class='table-sheet'><div style='overflow-x:auto;'><table class='excel-table'><thead><tr><th>DÍA</th><th>TICKET PROMEDIO</th><th>INGRESO X DÍA</th><th>ASISTENCIA</th></tr></thead><tbody>{filas_d}</tbody></table></div></div>"
         st.html(html_dias)
