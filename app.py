@@ -1,15 +1,32 @@
 import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
+import base64
+import os
 
 st.set_page_config(
-    page_title="Operaciones | Toros de Tijuana 2026",
+    page_title="Toros de Tijuana - KPIs Concretos 2026",
     page_icon="↑",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-# 1. CSS GLOBAL NEGRO Y DORADO
+# ==========================================
+# CARGAR LOGO PNG TRANSPARENTE DIRECTO
+# ==========================================
+@st.cache_data
+def obtener_logo_base64():
+    ruta = "logo_toros.png"
+    if os.path.exists(ruta):
+        with open(ruta, "rb") as f:
+            return base64.b64encode(f.read()).decode("utf-8")
+    return None
+
+logo_b64 = obtener_logo_base64()
+
+# ==========================================
+# CSS GLOBAL NEGRO Y DORADO
+# ==========================================
 st.markdown("""
 <style>
     .stApp {
@@ -36,6 +53,26 @@ st.markdown("""
         border: 1px solid rgba(212, 175, 55, 0.28) !important;
         box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65) !important;
         padding: 16px !important;
+    }
+    /* Encabezado con Logo a la izquierda */
+    .header-wrap {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 18px;
+        padding: 4px 0;
+    }
+    .header-logo {
+        height: 110px;
+        width: auto;
+        object-fit: contain;
+        filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.45));
+        flex-shrink: 0;
+    }
+    .header-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
     }
     .kpi-card {
         background: linear-gradient(145deg, #181818, #111111);
@@ -73,8 +110,6 @@ st.markdown("""
     }
     .kpi-positive { color: #f4d068; font-weight: 700; }
     .kpi-negative { color: #f5365c; font-weight: 700; }
-    
-    /* Icono con flecha simple en dorado */
     .kpi-icon {
         background-color: #0b0b0b;
         color: #f4d068;
@@ -92,15 +127,15 @@ st.markdown("""
         box-shadow: 0 0 12px rgba(212, 175, 55, 0.22);
     }
     .page-title {
-        font-size: 25px;
+        font-size: 26px;
         font-weight: 700;
         color: #ffffff;
-        margin-bottom: 0px;
+        margin: 0;
     }
     .page-subtitle {
-        font-size: 13px;
+        font-size: 13.5px;
         color: #a39b8b;
-        margin-bottom: 14px;
+        margin-top: 4px;
     }
     .breadcrumb {
         font-size: 12px;
@@ -115,8 +150,6 @@ st.markdown("""
         border-left: 3px solid #d4af37;
         padding-left: 8px;
     }
-
-    /* Tabla Negro/Dorado */
     .excel-table {
         width: 100%;
         border-collapse: collapse;
@@ -151,7 +184,9 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# 2. DATOS CON CACHÉ
+# ==========================================
+# DATOS CON CACHÉ
+# ==========================================
 @st.cache_data
 def cargar_datos():
     tabla1 = [
@@ -208,10 +243,14 @@ dias_activos = df_ticket[df_ticket["Ticket_Promedio"] > 0]
 TICKET_PROM_GLOBAL = dias_activos["Ticket_Promedio"].mean()
 INGRESO_PROM_GLOBAL = dias_activos["Ingreso_Dia"].mean()
 
-# 3. BARRA LATERAL (sin emojis)
+# ==========================================
+# BARRA LATERAL
+# ==========================================
 with st.sidebar:
-    st.markdown("TOROS DE TIJUANA")
-    st.caption("KPIs Concretos")
+    if logo_b64:
+        st.markdown(f'<img src="data:image/png;base64,{logo_b64}" style="height:90px; margin-bottom:8px;">', unsafe_allow_html=True)
+    st.markdown("### → TOROS DE TIJUANA")
+    st.caption("KPIs Concretos • Juego #54")
     st.markdown("---")
 
     dia_sel = st.selectbox(
@@ -253,14 +292,28 @@ df = df_base[df_base["Concepto"].isin(conceptos_sel)].copy()
 df_max = df_base[df_base["Ingreso_2026"] > 0].sort_values("Ingreso_2026", ascending=False).iloc[0]
 df_min = df_base[df_base["Ingreso_2025"] > 0].sort_values("Ingreso_2026", ascending=True).iloc[0]
 
-# 4. ENCABEZADO
-st.html("""
-<div class="breadcrumb">Toros de Tijuana → Análisis en Actualidad</div>
-<div class="page-title">Dashboard Concreto de Ingresos y Operación 2026</div>
-<div class="page-subtitle">Ganancias, costos, áreas que más y menos ingresan, ticket promedio, asistencia y comparativa por juego.</div>
-""")
+# ==========================================
+# ENCABEZADO CON LOGO A LADO DEL TEXTO
+# ==========================================
+if logo_b64:
+    logo_tag = f'<img src="data:image/png;base64,{logo_b64}" class="header-logo" alt="Logo Toros">'
+else:
+    logo_tag = '<div style="width:90px; height:110px; border:1px dashed #d4af37; border-radius:12px; display:flex; align-items:center; justify-content:center; color:#c5a059; font-size:12px; text-align:center;">Sube<br>logo_toros.png</div>'
 
-# 5. FILA SUPERIOR (Ganancias, Pérdidas, Mantener, Área que más ingresa)
+st.html(
+    f'<div class="header-wrap">'
+    f'{logo_tag}'
+    f'<div class="header-text">'
+    f'<div class="breadcrumb">Toros de Tijuana → Análisis en Actualidad</div>'
+    f'<div class="page-title">Dashboard Concreto de Ingresos y Operación 2026</div>'
+    f'<div class="page-subtitle">Ganancias, costos, áreas que más y menos ingresan, ticket promedio, asistencia y comparativa por juego.</div>'
+    f'</div>'
+    f'</div>'
+)
+
+# ==========================================
+# FILA SUPERIOR (4 TARJETAS)
+# ==========================================
 c1, c2, c3, c4 = st.columns(4)
 
 with c1:
@@ -275,8 +328,10 @@ with c3:
 with c4:
     st.html(f'<div class="kpi-card"><div class="kpi-info"><h6>Área que más ingresa</h6><h3>{df_max["Concepto"]}</h3><p><span class="kpi-positive">${df_max["Ingreso_2026"]:,}k (+{df_max["Pct_Ingreso"]}%)</span></p></div><div class="kpi-icon">↗</div></div>')
 
-# 6. BLOQUE IZQUIERDO + COMPARATIVA CENTRAL
-st.markdown('<div class="section-title">→ Indicadores Concretos del Juego Actual</div>', unsafe_allow_html=True)
+# ==========================================
+# BLOQUE IZQUIERDO + COMPARATIVA CENTRAL
+# ==========================================
+st.markdown('<div class="section-title">→ Indicadores Concretos del Juego Actual (#54)</div>', unsafe_allow_html=True)
 left_col, right_col = st.columns([1.05, 2.25])
 
 with left_col:
@@ -363,13 +418,15 @@ with right_col:
             )
             st.plotly_chart(fig_as, use_container_width=True)
 
-# 7. SECCIÓN INFERIOR: TABLAS (flechas simples ↑)
+# ==========================================
+# SECCIÓN INFERIOR: TABLAS
+# ==========================================
 b1, b2 = st.columns([1.7, 1.3])
 
 with b1:
     with st.container(border=True):
         st.markdown(f"**Tabla de Datos: {vista_tabla}**")
-        st.caption("Cifras en miles de pesos")
+        st.caption("Cifras en miles de pesos • Hoja Para present")
         filas = ""
         for _, row in df.iterrows():
             filas += f"<tr><td><b>{row['Concepto']}</b></td><td style='text-align:right;'>{row['Ingreso_2026']:,}</td><td style='text-align:right;'>{row['Ingreso_2025']:,}</td><td style='text-align:right;'>{row['Var_Ingreso']:,}</td><td style='text-align:center;font-weight:600;color:#f4d068;'>{row['Pct_Ingreso']}%</td><td style='text-align:center;' class='up-arrow'>↑</td><td style='text-align:right;font-weight:600;'>{row['CM_2026']:,}</td><td style='text-align:right;'>{row['CM_2025']:,}</td><td style='text-align:right;'>{row['Var_CM']:,}</td><td style='text-align:center;font-weight:600;color:#f4d068;'>{row['Pct_CM']}%</td><td style='text-align:center;' class='up-arrow'>↑</td></tr>"
@@ -379,6 +436,7 @@ with b1:
 with b2:
     with st.container(border=True):
         st.markdown("**Detalle por Día: Ticket Promedio y Asistencia**")
+        st.caption("Hoja Analisis a Juego Actual")
         filas_d = ""
         for _, r in df_ticket.iterrows():
             t_txt = f"${r['Ticket_Promedio']:,.2f}" if r["Ticket_Promedio"] > 0 else "-"
