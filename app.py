@@ -3,6 +3,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import base64
 import os
+import requests
 
 st.set_page_config(
     page_title="Toros de Tijuana - Analytics 2026",
@@ -64,8 +65,8 @@ st.markdown("""
     }
 
     /* Botón de descarga */
-    div.stDownloadButton > button,
-    [data-testid="stDownloadButton"] button {
+    div.stButton > button,
+    [data-testid="stButton"] button {
         background: linear-gradient(135deg, #fffdf8 0%, #f7ebd0 60%, #e6cc92 100%) !important;
         color: #141414 !important;
         font-weight: 800 !important;
@@ -73,15 +74,8 @@ st.markdown("""
         padding: 10px 20px !important;
         border-radius: 999px !important;
         border: 1px solid #d4af37 !important;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5), 0 0 14px rgba(212, 175, 55, 0.35) !important;
-        transition: transform 0.22s ease, box-shadow 0.22s ease !important;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45) !important;
         width: 100%;
-    }
-    div.stDownloadButton > button:hover,
-    [data-testid="stDownloadButton"] button:hover {
-        transform: translateY(-2px) scale(1.02);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7), 0 0 22px rgba(244, 208, 104, 0.65) !important;
-        border-color: #ffe699 !important;
     }
 
     /* TOP BAR */
@@ -396,17 +390,32 @@ with top_c1:
     )
 
 with top_c2:
-    df_export = df_base.copy()
-    df_export["Participacion_Ingreso_%"] = (df_export["Ingreso_2026"] / TOTAL_ING_2026 * 100).round(1)
-    csv_bytes = df_export.to_csv(index=False).encode("utf-8-sig")
+    if st.button("✉ Enviar Reporte por Correo", use_container_width=True):
+        gas_url = st.secrets.get("GAS_WEBAPP_URL", "")
+        gas_token = st.secrets.get("GAS_TOKEN", "")
 
-    st.download_button(
-        label="↓ Descargar Reporte (CSV)",
-        data=csv_bytes,
-        file_name=f"Reporte_Toros_Tijuana_{vista_tabla.split()[0]}.csv",
-        mime="text/csv",
-        use_container_width=True
-    )
+        if not gas_url or not gas_token:
+            st.error("Falta configurar GAS_WEBAPP_URL y GAS_TOKEN en Secrets.")
+        else:
+            with st.spinner("Generando y enviando reporte ejecutivo..."):
+                try:
+                    payload = {
+                        "token": gas_token,
+                        "accion": "enviar_reporte",
+                        "dia": dia_sel,
+                        "juego": asis["No_Juego"],
+                        "tabla": vista_tabla
+                    }
+                    resp = requests.post(gas_url, json=payload, timeout=30)
+                    resp.raise_for_status()
+                    res_json = resp.json()
+
+                    if res_json.get("status") == "ok":
+                        st.success("Reporte enviado por correo.")
+                    else:
+                        st.error(f"Apps Script respondió: {res_json.get('message', 'Error desconocido')}")
+                except Exception as ex:
+                    st.error(f"No se pudo contactar Apps Script: {ex}")
 
 # ==========================================
 # FILA 1: 4 TARJETAS KPI CHAMPAGNE
